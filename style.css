@@ -1,0 +1,888 @@
+/* Paleta de Cores: 
+   Principal (Solidez): #2c3e50 (Azul Petróleo)
+   Destaque (Ação): #e67e22 (Laranja)
+   Neutro: #333333
+*/
+
+/* Reset básico */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  scroll-behavior: smooth;
+}
+
+body {
+  /* Fonte Poppins importada no HTML */
+  font-family: 'Poppins', sans-serif;
+  line-height: 1.7;
+  color: #333333;
+
+  /* ⚠️ Dica Profissional: Remova o fundo para maior clareza 
+       (ou use uma textura muito sutil) */
+  background-color: #f4f4f4;
+}
+
+/* Container Principal - Garante que o conteúdo centralizado pareça um "site" */
+.main-content {
+  max-width: 1200px;
+  margin: 0 auto;
+  background-color: #ffffff;
+  /* Fundo branco puro */
+  box-shadow: 0 0 30px rgba(0, 0, 0, 0.15);
+  min-height: 100vh;
+  border-left: 1px solid #ddd;
+  border-right: 1px solid #ddd;
+}
+
+/* --- NAVBAR FIXA --- */
+.navbar {
+  background-color: #2c3e50;
+  color: white;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.8rem 2rem;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.nav-brand a {
+  display: flex;
+  align-items: center;
+  text-decoration: none;
+  color: white;
+}
+
+.nav-brand h1 {
+  font-size: 1.6rem;
+  margin-left: 10px;
+  font-weight: 700;
+}
+
+#logo {
+  height: 50px;
+  width: auto;
+  transition: transform 0.3s;
+}
+
+#logo:hover {
+  transform: scale(1.05);
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.nav-links ul {
+  list-style: none;
+  display: flex;
+  gap: 1.5rem;
+}
+
+.nav-links a {
+  color: white;
+  text-decoration: none;
+  font-weight: 500;
+  transition: color 0.3s;
+}
+
+.nav-links a:hover {
+  color: #e67e22;
+}
+
+/* Botão de Orçamento no menu */
+.btn-orcamento {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.6rem 1.2rem;
+  background-color: #e67e22;
+  color: white;
+  text-decoration: none;
+  border-radius: 5px;
+  font-weight: 600;
+  transition: background-color 0.3s;
+  margin-left: 15px;
+}
+
+.btn-orcamento i {
+  margin-right: 5px;
+  font-size: 1rem;
+}
+
+.btn-orcamento:hover {
+  background-color: #cf711f;
+}
+
+/* --- HERO SECTION (Banner Principal) --- */
+.hero {
+  /* ⚠️ Use uma imagem de alta qualidade e alto contraste */
+  background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url('./img/banner.jpg') center/cover no-repeat;
+  color: #ffffff;
+  text-align: center;
+  padding: 8rem 2rem;
+  border-bottom: 8px solid #e67e22;
+}
+
+.hero h2 {
+  font-size: 3rem;
+  margin-bottom: 0.8rem;
+  font-weight: 700;
+  text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.8);
+}
+
+.hero p {
+  font-size: 1.3rem;
+  margin-bottom: 2rem;
+  font-weight: 400;
+  max-width: 700px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.hero .btn {
+  padding: 1rem 3rem;
+  border-radius: 5px;
+  background-color: #e67e22;
+}
+
+/* --- SEÇÕES (PRODUTOS/SERVIÇOS) --- */
+.cards-section {
+  padding: 5rem 2rem;
+}
+
+.cards-section h2 {
+  text-align: center;
+  color: #2c3e50;
+  font-size: 2.5rem;
+  border-bottom: 4px solid #e67e22;
+  padding-bottom: 8px;
+  margin: 0 auto 3.5rem auto;
+  width: fit-content;
+  font-weight: 700;
+}
+
+.cards {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2.5rem;
+  justify-content: center;
+}
+
+/* Estilo Base do Card */
+.card {
+  background-color: white;
+  padding: 2rem;
+  border-radius: 8px;
+  width: 280px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+  transition: transform 0.3s, box-shadow 0.3s;
+  min-height: 280px;
+  display: flex;
+  flex-direction: column;
+  text-align: center;
+}
+
+.card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+}
+
+.card h3 {
+  margin-bottom: 0.8rem;
+  color: #2c3e50;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+/* Estilo Exclusivo para Cards de Produto (com Ícones) */
+.product-card {
+  border-top: 6px solid #e67e22;
+  /* Borda laranja de destaque */
+  align-items: center;
+}
+
+.product-card i {
+  font-size: 3.5rem;
+  color: #e67e22;
+  margin-bottom: 15px;
+}
+
+/* Estilo Exclusivo para Cards de Serviço */
+#servicos {
+  background-color: #ecf0f1;
+  /* Fundo cinza claro para contraste */
+}
+
+.service-card {
+  border-top: 6px solid #2c3e50;
+  /* Borda azul da marca */
+  min-height: 400px;
+}
+
+.img-serviços {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+  border-radius: 8px;
+  margin-top: 15px;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+  display: block;
+}
+
+/* ----------------------------------------------------------------------
+| COMPROMISSO (NÍVEL SENSACIONAL: Background Image + Overlay)
+|----------------------------------------------------------------------- */
+#compromisso {
+  padding: 6rem 2rem;
+  text-align: center;
+  /* Removemos o background-color daqui para aplicar a imagem no wrapper */
+  background-color: #f7f7f7;
+  border-top: 1px solid #ddd;
+  border-bottom: 1px solid #ddd;
+}
+
+#compromisso h2 {
+  /* Mantém o estilo de H2 que já está no seu CSS principal */
+  font-size: 2.5rem;
+  color: #2c3e50;
+  margin-bottom: 3rem;
+}
+
+/* O NOVO ESTILO VISUAL E IMPACTANTE */
+#visual-commitment-wrapper {
+  /* ⚠️ Use uma imagem de alta qualidade relacionada à construção, concreto ou obra */
+  background:
+    linear-gradient(rgba(44, 62, 80, 0.9), rgba(44, 62, 80, 0.8)),
+    /* Overlay Azul Petróleo (90% de opacidade) */
+    url('./img/compromisso-bg.jpg') center/cover no-repeat;
+
+  color: white;
+  /* Define a cor do texto para branco devido ao background escuro */
+
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 3rem;
+  /* Aumenta o padding para um visual mais robusto */
+  border-radius: 8px;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+  /* Sombra mais profunda */
+
+  /* Garante que o conteúdo interno esteja no topo */
+  position: relative;
+  z-index: 1;
+}
+
+#visual-commitment-wrapper i {
+  font-size: 3rem;
+  /* Ícone maior para mais impacto */
+  color: #e67e22;
+  /* Ícone na cor de destaque */
+  margin-bottom: 20px;
+  display: block;
+}
+
+#visual-commitment-wrapper p {
+  font-size: 1.3rem;
+  /* Fonte maior para leitura no destaque */
+  line-height: 1.8;
+  color: #f4f4f4;
+  /* Branco suave */
+  margin-bottom: 1.5rem;
+}
+
+#visual-commitment-wrapper strong {
+  font-weight: 700;
+  color: #ffffff;
+  /* Negrito em branco puro */
+}
+
+.tagline {
+  font-size: 1.6rem;
+  color: #e67e22;
+  /* Frase de impacto na cor laranja */
+  font-weight: 700;
+  margin-top: 2rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.3);
+  /* Linha divisória branca suave */
+}
+
+/* Responsividade (para telas pequenas) */
+@media (max-width: 600px) {
+  #visual-commitment-wrapper {
+    padding: 2rem 1rem;
+    margin: 0 -1rem;
+    /* Estende a seção nas bordas do main-content em mobile */
+  }
+
+  #visual-commitment-wrapper p {
+    font-size: 1.1rem;
+  }
+
+  .tagline {
+    font-size: 1.3rem;
+  }
+}
+
+/* Responsividade (para telas pequenas) */
+@media (max-width: 600px) {
+  .commitment-statement {
+    padding: 1.5rem;
+    border-left-width: 4px;
+    /* Borda menor em mobile */
+  }
+
+  .commitment-statement p {
+    font-size: 1.1rem;
+  }
+
+  .tagline {
+    font-size: 1.2rem;
+  }
+}
+
+/* --- LOCALIZAÇÃO (MAPS) --- */
+#localizacao {
+  padding: 5rem 2rem;
+  background-color: #f7f7f7;
+  text-align: center;
+}
+
+iframe {
+  max-width: 1000px;
+  height: 450px;
+  border-radius: 8px;
+  box-shadow: 0 5px 10px rgba(0, 0, 0, 0.2);
+  margin-top: 15px;
+}
+
+/* --- CONTATO --- */
+#contato {
+  padding: 5rem 2rem;
+  background-color: #ecf0f1;
+}
+
+.contato-container {
+  max-width: 700px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.info-contato {
+  margin-bottom: 2rem;
+  font-size: 1.1rem;
+  line-height: 2.2;
+  color: #2c3e50;
+  font-weight: 500;
+  border-bottom: 1px dashed #ccc;
+  padding-bottom: 20px;
+}
+
+.info-contato i {
+  color: #e67e22;
+  margin-right: 10px;
+  font-size: 1.2rem;
+}
+
+.btn-instagram {
+  display: inline-block;
+  padding: 10px 20px;
+  background-color: #E1306C;
+  color: white;
+  text-decoration: none;
+  border-radius: 30px;
+  font-weight: 600;
+  margin-bottom: 1.5rem;
+  transition: opacity 0.3s;
+}
+
+.btn-instagram i {
+  margin-right: 8px;
+}
+
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  padding: 30px;
+  background-color: white;
+  border-radius: 8px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+  text-align: left;
+}
+
+form input,
+form textarea {
+  padding: 14px;
+  /* Mais padding para profissionalismo */
+  font-size: 16px;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  width: 100%;
+}
+
+form button {
+  padding: 14px;
+  background-color: #2c3e50;
+  color: white;
+  font-size: 1.1rem;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: background-color 0.3s;
+  font-weight: 600;
+}
+
+form button i {
+  margin-right: 8px;
+}
+
+form button:hover {
+  background-color: #e67e22;
+}
+
+
+
+
+
+
+
+
+
+/* -------------------------------------- */
+/* 1. Variáveis e Configurações Globais (ULTRA-REFINADO) */
+/* -------------------------------------- */
+:root {
+  /* Paleta: Autoridade e Minimalismo */
+  --cor-primaria-fundo: #092c4e;
+  /* Azul Marinho Quase Preto */
+  --cor-secundaria-destaque: #e66500;
+  /* Laranja Vívido */
+  --cor-fundo-claro: #fcfdff;
+  /* Fundo do corpo: Cinza/Azul claríssimo */
+  --cor-fundo-card: #ffffff;
+  /* Fundo do card: Branco puro */
+  --cor-texto-principal: #222;
+  --cor-texto-suave: #667788;
+  --cor-borda-suave: #e3e8f0;
+  --cor-sombra-leve: rgba(23, 63, 95, 0.08);
+  --cor-disponivel: #008000;
+  /* Verde para disponibilidade */
+
+  /* Tipografia */
+  --fonte-cabecalho: 'Poppins', 'Roboto', sans-serif;
+  --fonte-corpo: 'Inter', 'Arial', sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--fonte-corpo);
+  background-color: var(--cor-fundo-claro);
+  color: var(--cor-texto-principal);
+  line-height: 1.5;
+}
+
+/* -------------------------------------- */
+/* 2. Seção Principal e Cabeçalho (Minimalista) */
+/* -------------------------------------- */
+.secao-catalogo {
+  max-width: 1600px;
+  margin: 100px auto;
+  padding: 0 60px;
+}
+
+.catalogo-cabecalho {
+  text-align: center;
+  margin-bottom: 80px;
+}
+
+.catalogo-titulo {
+  font-family: var(--fonte-cabecalho);
+  font-size: 3.5em;
+  font-weight: 800;
+  color: var(--cor-primaria-fundo);
+  margin-bottom: 10px;
+  letter-spacing: -1.5px;
+  text-transform: capitalize;
+}
+
+.catalogo-subtitulo {
+  font-size: 1.4em;
+  color: var(--cor-texto-suave);
+  max-width: 1000px;
+  margin: 20px auto 0;
+  font-weight: 300;
+}
+
+/* -------------------------------------- */
+/* 3. Categorias (Separação Profissional) */
+/* -------------------------------------- */
+.categoria-item {
+  margin-bottom: 100px;
+}
+
+.categoria-titulo {
+  font-size: 2.2em;
+  font-weight: 700;
+  color: var(--cor-primaria-fundo);
+  margin-bottom: 50px;
+  position: relative;
+  display: flex;
+  align-items: center;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+}
+
+.categoria-titulo::after {
+  content: '';
+  flex-grow: 1;
+  height: 1px;
+  background-color: var(--cor-borda-suave);
+  margin-left: 20px;
+}
+
+/* -------------------------------------- */
+/* 4. Lista de Produtos (Grid) */
+/* -------------------------------------- */
+.lista-produtos {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 40px;
+}
+
+/* -------------------------------------- */
+/* 5. Card de Produto (Layout Vertical com Imagem) */
+/* -------------------------------------- */
+.produto-card {
+  background-color: var(--cor-fundo-card);
+  border: 1px solid var(--cor-borda-suave);
+  border-radius: 8px;
+  box-shadow: 0 6px 15px var(--cor-sombra-leve);
+  transition: all 0.5s ease;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  /* Garante que tudo caiba */
+}
+
+.produto-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+  border-color: var(--cor-secundaria-destaque);
+}
+
+/* Área da Imagem (Placeholder) */
+.produto-media {
+  width: 100%;
+  height: 200px;
+  /* Altura fixa para uniformidade */
+  background-color: #f0f4f9;
+  /* Fundo cinza/azul claro para a imagem */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.9em;
+  color: var(--cor-texto-suave);
+  text-align: center;
+  margin-bottom: 20px;
+  font-weight: 600;
+  border-bottom: 1px solid var(--cor-borda-suave);
+}
+
+/* Área de Informações do Produto */
+.produto-info {
+  padding: 0 25px;
+  margin-bottom: 20px;
+  flex-grow: 1;
+  /* Permite que o info cresça e empurre a ação para o final */
+}
+
+.produto-marca {
+  display: block;
+  font-size: 0.9em;
+  font-weight: 700;
+  color: var(--cor-secundaria-destaque);
+  /* Marca em destaque */
+  margin-bottom: 5px;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+}
+
+.produto-nome {
+  font-family: var(--fonte-cabecalho);
+  font-size: 1.3em;
+  font-weight: 700;
+  color: var(--cor-texto-principal);
+  line-height: 1.3;
+}
+
+.disponibilidade {
+  display: block;
+  font-size: 0.9em;
+  color: var(--cor-disponivel);
+  font-weight: 600;
+  margin-top: 10px;
+}
+
+/* Área de Preço e Ação */
+.produto-acao {
+  padding: 25px;
+  border-top: 1px solid var(--cor-borda-suave);
+}
+
+.produto-preco {
+  font-size: 2.2em;
+  font-weight: 800;
+  color: var(--cor-primaria-fundo);
+  display: inline-block;
+  /* Permite que a unidade fique alinhada */
+  margin-right: 10px;
+}
+
+.unidade {
+  font-size: 1em;
+  color: var(--cor-texto-suave);
+  font-weight: 400;
+}
+
+/* Botão CTA */
+.botao-detalhes {
+  display: block;
+  width: 100%;
+  padding: 16px 20px;
+  background-color: var(--cor-secundaria-destaque);
+  color: var(--cor-texto-contraste);
+  text-align: center;
+  text-decoration: none;
+  border-radius: 4px;
+  margin-top: 20px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  border: 2px solid var(--cor-secundaria-destaque);
+  transition: all 0.3s ease;
+}
+
+.botao-detalhes:hover {
+  background-color: var(--cor-primaria-fundo);
+  border-color: var(--cor-primaria-fundo);
+  color: var(--cor-texto-contraste);
+  transform: translateY(-2px);
+  box-shadow: 0 5px 10px rgba(0, 0, 0, 0.2);
+}
+
+/* -------------------------------------- */
+/* 8. Responsividade (Adaptável) */
+/* -------------------------------------- */
+/* ... (Ajustes de mídia mantidos e eficientes) ... */
+@media (max-width: 1300px) {
+  .lista-produtos {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (max-width: 900px) {
+  .lista-produtos {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .secao-catalogo {
+    padding: 0 40px;
+  }
+}
+
+@media (max-width: 600px) {
+  .secao-catalogo {
+    padding: 0 20px;
+  }
+
+  .lista-produtos {
+    grid-template-columns: 1fr;
+  }
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* --- FOOTER (Rodapé) --- */
+#footer-info {
+  background-color: #2c3e50;
+  color: #bdc3c7;
+  text-align: center;
+  padding: 2rem 1rem;
+  font-size: 0.9rem;
+  border-top: 8px solid #e67e22;
+}
+
+/* --- BOTÃO WHATSAPP FIXO --- */
+.whatsapp {
+  position: fixed;
+  bottom: 30px;
+  right: 30px;
+  background-color: #25d366;
+  color: white;
+  padding: 12px 18px;
+  border-radius: 50px;
+  text-decoration: none;
+  font-weight: 600;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4);
+  z-index: 1000;
+  font-size: 1rem;
+  display: flex;
+  align-items: center;
+  transition: transform 0.3s;
+}
+
+.whatsapp i {
+  font-size: 1.5rem;
+  margin-right: 8px;
+}
+
+.whatsapp:hover {
+  background-color: #128c7e;
+  transform: scale(1.05);
+}
+
+/* --- RESPONSIVIDADE (MOBILE) --- */
+@media (max-width: 900px) {
+  .main-content {
+    margin: 0;
+    box-shadow: none;
+  }
+
+  .nav-links {
+    gap: 0.5rem;
+  }
+
+  .nav-links ul {
+    gap: 0.8rem;
+  }
+
+  .cards {
+    gap: 1.5rem;
+  }
+
+  .card {
+    width: 47%;
+  }
+
+  .hero h2 {
+    font-size: 2.5rem;
+  }
+}
+
+@media (max-width: 600px) {
+  .navbar {
+    flex-direction: column;
+    padding: 1rem 0.5rem;
+  }
+
+  .nav-brand {
+    margin-bottom: 10px;
+  }
+
+  .nav-brand h1 {
+    font-size: 1.4rem;
+  }
+
+  .nav-links {
+    flex-direction: column;
+    width: 100%;
+  }
+
+  .nav-links ul {
+    justify-content: center;
+    width: 100%;
+    flex-wrap: wrap;
+    margin-bottom: 10px;
+  }
+
+  .btn-orcamento {
+    margin-left: 0;
+  }
+
+  .cards {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .card {
+    width: 100%;
+    max-width: 350px;
+  }
+
+  .whatsapp {
+    bottom: 20px;
+    right: 15px;
+    padding: 10px 15px;
+    font-size: 0.9rem;
+  }
+}
